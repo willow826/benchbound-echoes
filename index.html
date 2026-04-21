@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchbound Echoes | AR Sanctuary</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+    
+        :root {
+            --bg-gradient-start: #C5DBC8; 
+            --bg-gradient-end: #F5E6BA;   
+            --dark-green: #142E1F;        
+            --neon-green: #68D37B;        
+            --card-bg: rgba(255, 255, 255, 0.4); 
+            --card-border: rgba(255, 255, 255, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed; 
+            color: var(--dark-green);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 背景粒子 */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255, 0.4) 0%, transparent 50%);
+            animation: floatingParticles 10s infinite alternate ease-in-out;
+        }
+
+        /* ================= 模块一：首屏样式 ================= */
+        .hero-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(197, 219, 200, 0.25), rgba(245, 230, 186, 0.4)), 
+                        url('images/background.png') center/cover no-repeat;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 4rem 5rem;
+            text-align: center;
+            max-width: 850px;
+            box-shadow: 0 30px 60px rgba(20, 46, 31, 0.15); 
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #2c4d39;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        .main-btn {
+            display: inline-block;
+            padding: 16px 42px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background-color: var(--dark-green);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(20, 46, 31, 0.3);
+            animation: pulse-btn 2.5s infinite;
+        }
+        .main-btn:hover {
+            transform: translateY(-4px);
+            background-color: #1e452e;
+            box-shadow: 0 0 30px rgba(20, 46, 31, 0.5);
+        }
+
+        /* ================= 滚动浮现动画 (Scroll Reveal) ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= 模块二：用户旅程 ================= */
+        .journey-section {
+            padding: 5rem 2rem;
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 1; position: relative;
+        }
+        .journey-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+            flex-wrap: wrap;
+        }
+        .step-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 2.5rem 2rem;
+            border-top: 4px solid var(--neon-green);
+            background: var(--card-bg);
+            border-radius: 0 0 20px 20px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .step-box:hover { transform: translateY(-10px); }
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: rgba(104, 211, 123, 0.5);
+            margin-bottom: -1rem;
+            font-weight: 700;
+        }
+        .step-box h4 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--dark-green); font-weight: 700;}
+        .step-box p { font-size: 0.95rem; color: #3b5c49; line-height: 1.5;}
+
+        /* ================= 模块三：Why Digital ================= */
+        .why-digital-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            z-index: 1; position: relative;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-green);
+        }
+        .section-subtitle {
+            color: #2c4d39;
+            font-size: 1.15rem;
+            margin-bottom: 4rem;
+            font-weight: 600;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: left;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .feature-card:hover {
+            transform: translateY(-15px); 
+            box-shadow: 0 30px 60px rgba(20, 46, 31, 0.15);
+            background: rgba(255, 255, 255, 0.7); 
+            border-color: var(--neon-green); 
+        }
+        .feature-img-wrapper {
+            width: 100%; height: 480px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 2rem; overflow: hidden;
+        }
+        .feature-img-wrapper img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+            border-radius: 12px; filter: drop-shadow(0 15px 25px rgba(20, 46, 31, 0.25)); 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .feature-card:hover .feature-img-wrapper img { transform: scale(1.06); }
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.8rem;
+            margin-bottom: 1rem; color: var(--dark-green); font-weight: 700;
+        }
+        .feature-card p { color: #2c4d39; font-size: 1rem; line-height: 1.6; }
+        .constraint-tag {
+            display: inline-block; background: #ffe6e6; color: #c0392b;
+            padding: 8px 16px; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 700; margin-bottom: 1.2rem; border: 1px solid rgba(192, 57, 43, 0.2);
+        }
+
+        /* ================= 模块四：AR 模拟器 ================= */
+        .simulator-section {
+            padding: 6rem 2rem;
+            background: rgba(255,255,255,0.3); 
+            backdrop-filter: blur(10px);
+            text-align: center;
+            z-index: 1; position: relative;
+            border-top: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .phone-mockup {
+            width: 330px; height: 680px;
+            border: 14px solid #142E1F; 
+            border-radius: 45px;
+            margin: 3rem auto; position: relative;
+            background: url('images/bench.png') center/cover no-repeat;
+            background-color: #e5e5e5; overflow: hidden;
+            box-shadow: 0 40px 80px rgba(20, 46, 31, 0.25);
+        }
+
+        #scratchCanvas {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: 15;
+            cursor: pointer; transition: opacity 1s ease;
+        }
+
+        /* 通透高级的毛玻璃面板 */
+        .sim-panel {
+            position: absolute; bottom: -100%; left: 0;
+            width: 100%; height: 50%;
+            background: rgba(255, 255, 255, 0.25); 
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-top: 1px solid rgba(255,255,255,0.8);
+            border-top-left-radius: 35px; border-top-right-radius: 35px;
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            transition: bottom 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            color: var(--dark-green);
+            z-index: 10; text-align: left;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+        }
+        .sim-panel.active { bottom: 0; }
+
+        .sim-inner-box {
+            background: rgba(255,255,255,0.3); 
+            backdrop-filter: blur(5px);
+            padding: 12px; border-radius: 12px; 
+            margin-bottom: 1.5rem; 
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .flowers {
+            display: flex; justify-content: space-around; margin-top: 1rem;
+            font-size: 2.2rem; background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px); border-radius: 20px; padding: 10px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .flowers span { cursor: pointer; transition: transform 0.2s; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));}
+        .flowers span:hover { transform: scale(1.2); }
+
+        /* 飘升的小花 */
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 20;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        .toast {
+            position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+            background: var(--dark-green); color: white;
+            padding: 12px 24px; border-radius: 30px; font-weight: 600;
+            transition: top 0.4s ease; z-index: 30; white-space: nowrap;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .toast.show { top: 40px; }
+
+        .waveform {
+            height: 20px;
+            background: repeating-linear-gradient(90deg, #142E1F, #142E1F 2px, transparent 2px, transparent 6px);
+            opacity: 0.8; margin-top: 8px; border-radius: 4px;
+        }
+
+        /* 动画库 */
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 15px rgba(20, 46, 31, 0.3); }
+            50% { box-shadow: 0 0 35px rgba(20, 46, 31, 0.6); }
+            100% { box-shadow: 0 0 15px rgba(20, 46, 31, 0.3); }
+        }
+        @keyframes floatingParticles {
+            0% { transform: translateY(0) scale(1); opacity: 0.8;}
+            100% { transform: translateY(-30px) scale(1.1); opacity: 0.4;}
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles"></div>
+
+    <section class="hero-section">
+        <div class="glass-card">
+            <h1>Benchbound Echoes</h1>
+            <p class="subtitle">"Where memories take root and every seat tells a story."</p>
+
+            <button class="main-btn" onclick="enterSanctuary()">Enter the Sanctuary</button>
+        </div>
+    </section>
+
+    <section class="journey-section reveal" id="journey">
+        <h2 class="section-title">The User Journey</h2>
+        <p class="section-subtitle">How we transform physical decay into digital eternity</p>
+        <div class="journey-steps">
+            <div class="step-box">
+                <div class="step-number">01</div>
+                <h4>Discover</h4>
+                <p>Locate the physical bench or empty space marked on the Pulsing Map.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-number">02</div>
+                <h4>Reveal</h4>
+                <p>Use your camera and literally wipe away the dust to unveil the AR sanctuary.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-number">03</div>
+                <h4>Honor</h4>
+                <p>Listen to voice echoes and plant a glowing AR flower that defies physical limits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-digital-section reveal" id="why-digital">
+        <h2 class="section-title">Beyond the Physical</h2>
+        <p class="section-subtitle">Why must it be a digital sanctuary?</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-img-wrapper"><img src="images/flower.png" alt="AR Tribute Interface"></div>
+                <div class="constraint-tag">Council Rule: No flowers allowed</div>
+                <h3>The Ritual Paradox</h3>
+                <p>Physical benches strictly forbid placing flowers or photos. We bypass this by allowing visitors to plant permanent, glowing AR tributes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-img-wrapper"><img src="images/donation.png" alt="Voluntary Donation Interface"></div>
+                <div class="constraint-tag">Financial Barrier: £5,560 per bench</div>
+                <h3>Democratize Remembrance</h3>
+                <p>Creating an echo is free. Through a voluntary "Pay-What-You-Want" model, the right to remember is no longer tethered to municipal costs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-img-wrapper"><img src="images/archive.png" alt="Living Archive Interface"></div>
+                <div class="constraint-tag">Physical Limit: A silent metal plaque</div>
+                <h3>The Living Archive</h3>
+                <p>A physical plaque tells you a name; a digital echo tells you a story. Experience spatial voice memos and family photo galleries.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="simulator-section reveal">
+        <h2 class="section-title">Clear the Dust of Time</h2>
+        <p class="section-subtitle">Use your mouse to wipe the screen and reveal the echo.</p>
+
+        <div class="phone-mockup" id="phoneMockup">
+            <div class="toast" id="toast">Tribute Planted! 🌿</div>
+            
+            <canvas id="scratchCanvas"></canvas>
+
+            <div class="sim-panel" id="simPanel">
+                <h4 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark-green); margin-bottom: 2px;">Margaret Thorne</h4>
+                <p style="font-size: 0.9rem; color: #444; margin-bottom: 1.2rem; font-weight: 600;">1940 - 2024</p>
+                
+                <div class="sim-inner-box">
+                    <p style="font-size: 0.85rem; font-weight: 700; color: var(--dark-green);">▶️ A message from Alex</p>
+                    <div class="waveform"></div>
+                </div>
+                
+                <p style="font-size: 0.95rem; margin-bottom: 0.8rem; font-weight: 600; color: var(--dark-green);">Leave a piece of your heart:</p>
+                <div class="flowers">
+                    <span onclick="plantFlower('🌷', event)">🌷</span>
+                    <span onclick="plantFlower('🌿', event)">🌿</span>
+                    <span onclick="plantFlower('🌼', event)">🌼</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="text-align: center; padding: 2rem; color: var(--dark-green); font-weight: 600;">Benchbound Echoes &copy; 2026. A Service Design & AR Project.</p>
+    </footer>
+
+ 
+    <script>
+        // --- 1. 平滑跳转 ---
+        function enterSanctuary() {
+            document.getElementById('journey').scrollIntoView();
+        }
+
+      
+        function revealElements() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", revealElements);
+        revealElements(); 
+
+    
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false, scratchedPixels = 0, panelOpened = false;
+        canvas.width = 330; canvas.height = 680;
+
+        const img = new Image();
+        img.src = 'images/bench.png'; 
+        img.onload = () => {
+            ctx.filter = 'blur(15px)';
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            ctx.filter = 'none';
+            ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.font = "bold 22px Inter";
+            ctx.fillStyle = "#142E1F";
+            ctx.textAlign = "center";
+            ctx.shadowColor = "white"; ctx.shadowBlur = 15;
+            ctx.fillText("Rub to clear the dust", canvas.width/2, canvas.height/2);
+            ctx.shadowBlur = 0;
+        };
+
+        function getXY(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDrawing(e) { isDrawing = true; scratch(e); }
+        function stopDrawing() { isDrawing = false; }
+        function scratch(e) {
+            if (!isDrawing || panelOpened) return;
+            e.preventDefault(); 
+            const { x, y } = getXY(e);
+            
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 40, 0, Math.PI * 2); 
+            ctx.fill();
+            scratchedPixels++;
+
+            if (scratchedPixels > 40 && !panelOpened) {
+                panelOpened = true;
+                canvas.style.opacity = '0';
+                setTimeout(() => {
+                    canvas.style.display = 'none';
+                    document.getElementById('simPanel').classList.add('active');
+                }, 800);
+            }
+        }
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', scratch);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, {passive: false});
+        canvas.addEventListener('touchmove', scratch, {passive: false});
+        canvas.addEventListener('touchend', stopDrawing);
+
+        // --- 4. 视觉献花飘升特效 (无声版) ---
+        function plantFlower(flowerType, event) {
+            const phone = document.getElementById('phoneMockup');
+            const floater = document.createElement('div');
+            floater.className = 'floating-emoji';
+            floater.innerText = flowerType;
+            
+            const rect = phone.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const clickY = event.clientY - rect.top;
+            
+            floater.style.left = (clickX - 15) + 'px'; 
+            floater.style.top = (clickY - 15) + 'px';
+            phone.appendChild(floater);
+
+            setTimeout(() => {
+                floater.remove();
+            }, 2500);
+
+            const toast = document.getElementById('toast');
+            toast.innerText = 'Tribute Planted! ' + flowerType;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+    </script>
+</body>
+</html>
